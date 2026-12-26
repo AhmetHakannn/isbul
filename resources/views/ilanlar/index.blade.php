@@ -131,57 +131,59 @@
 
     <!-- İlan Listesi -->
     <div class="row g-4">
-        @forelse($ilanlar as $ilan)
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="rounded-3 bg-primary-subtle text-primary fw-bold fs-5 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
-                                {{ mb_strtoupper(mb_substr($ilan->sirket, 0, 1)) }}
-                            </div>
-                            <div class="overflow-hidden">
-                                <h5 class="fw-bold mb-0 text-truncate">{{ $ilan->baslik }}</h5>
-                                <small class="text-muted">{{ $ilan->sirket }}</small>
-                            </div>
+    @forelse ($ilanlar as $ilan)
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-2">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3 gap-3">
+                        <div class="bg-primary bg-opacity-10 text-primary fw-bold rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+                             style="width: 48px; height: 48px; font-size: 1.25rem;">
+                            {{ mb_strtoupper(mb_substr($ilan->sirket, 0, 1)) }}
                         </div>
-
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <span class="badge bg-light text-dark border fw-normal">
-                                <i class="bi bi-geo-alt text-primary me-1"></i>{{ $ilan->sehir }}
-                            </span>
-                            <span class="badge bg-light text-dark border fw-normal">
-                                <i class="bi bi-clock text-primary me-1"></i>{{ $ilan->calisma_tipi }}
-                            </span>
+                        <div class="overflow-hidden">
+                            <h6 class="card-title fw-bold mb-1 text-truncate"
+                                title="{{ $ilan->baslik }}"
+                                style="font-size: 1rem;">
+                                {{ $ilan->baslik }}
+                            </h6>
+                            <p class="text-muted small mb-0 text-truncate" title="{{ $ilan->sirket }}">
+                                {{ $ilan->sirket }}
+                            </p>
                         </div>
+                    </div>
 
-                        <p class="text-secondary small flex-grow-1 mb-3">
-                            {{ \Illuminate\Support\Str::limit($ilan->aciklama, 110) }}
-                        </p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-light text-dark border fw-normal">
+                            <i class="bi bi-geo-alt me-1 text-primary"></i>{{ $ilan->sehir }}
+                        </span>
+                        <span class="badge bg-light text-dark border fw-normal">
+                            <i class="bi bi-clock me-1 text-primary"></i>{{ $ilan->calisma_tipi }}
+                        </span>
+                    </div>
 
-                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                            <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1">
-                                {{ $ilan->basvurular_count }} Başvuru
-                            </span>
-                            <a href="{{ route('ilanlar.show', $ilan) }}" class="btn btn-sm btn-primary rounded-pill px-3">
-                                İncele & Başvur
-                            </a>
-                        </div>
+                    <p class="card-text text-secondary small mb-4 flex-grow-1">
+                        {{ Str::limit($ilan->aciklama, 110) }}
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
+                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold">
+                            {{ $ilan->basvurular_count ?? $ilan->basvurular()->count() }} Başvuru
+                        </span>
+                        <a href="{{ route('ilanlar.show', $ilan->id) }}" class="btn btn-primary btn-sm rounded-pill px-3">
+                            İncele &amp; Başvur
+                        </a>
                     </div>
                 </div>
             </div>
-        @empty
-            <div class="col-12">
-                <div class="card border-0 shadow-sm rounded-4 p-5 text-center text-muted">
-                    <i class="bi bi-search fs-1 mb-2 opacity-50"></i>
-                    <h5>Aradığınız kriterlere uygun ilan bulunamadı.</h5>
-                    <a href="{{ route('ilanlar.index') }}" class="btn btn-outline-primary btn-sm rounded-pill px-4 mt-2">
-                        Filtreleri Temizle
-                    </a>
-                </div>
+        </div>
+    @empty
+        <div class="col-12">
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+                <p class="text-muted mb-0">Aradığınız kriterlere uygun ilan bulunamadı.</p>
             </div>
-        @endforelse
-    </div>
-
+        </div>
+    @endforelse
+</div>
     <!-- Türkçe Sayfalama -->
     <div class="mt-4 d-flex justify-content-center">
         {{ $ilanlar->links('vendor.pagination.bootstrap-5-tr') }}
