@@ -166,9 +166,14 @@
                     </p>
 
                     <div class="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
-                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold">
-                            {{ $ilan->basvurular_count ?? $ilan->basvurular()->count() }} Başvuru
-                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-success bg-opacity-10 text-success fw-semibold">
+                                {{ $ilan->basvurular_count ?? $ilan->basvurular()->count() }} Başvuru
+                            </span>
+                            <small class="text-muted" style="font-size: 0.78rem;">
+                                <i class="bi bi-clock-history me-1"></i>{{ $ilan->created_at->diffForHumans() }}
+                            </small>
+                        </div>
                         <a href="{{ route('ilanlar.show', $ilan->id) }}" class="btn btn-primary btn-sm rounded-pill px-3">
                             İncele &amp; Başvur
                         </a>
