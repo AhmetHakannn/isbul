@@ -24,5 +24,5 @@ Projeyi kendi bilgisayarınızda çalıştırmak için:
 
 1. Repoyu klonlayın:
    ```bash
-   git clone [https://github.com/AhmetHakannn/isbul.git](https://github.com/AhmetHakannn/isbul.git)
+   git clone https://github.com/AhmetHakannn/isbul.git
    cd isbul
