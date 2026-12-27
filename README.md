@@ -26,3 +26,6 @@ Projeyi kendi bilgisayarınızda çalıştırmak için:
    ```bash
    git clone https://github.com/AhmetHakannn/isbul.git
    cd isbul
+  2. Bağımlılıkları yükleyin:
+   ```bash
+   composer install
