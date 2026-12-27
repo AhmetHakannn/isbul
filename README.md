@@ -29,3 +29,5 @@ Projeyi kendi bilgisayarınızda çalıştırmak için:
   2. Bağımlılıkları yükleyin:
    ```bash
    composer install
+  cp .env.example .env
+  php artisan key:generate
