@@ -26,3 +26,10 @@ Projeyi kendi bilgisayarınızda çalıştırmak için:
    ```bash
    git clone [https://github.com/AhmetHakannn/isbul.git](https://github.com/AhmetHakannn/isbul.git)
    cd isbul
+   2. Bağımlılıkları yükleyin:
+   ```bash
+   composer install
+   cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
