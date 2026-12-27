@@ -20,16 +20,19 @@
 
 ## ⚙️ Kurulum Adımları
 
-Projeyi kendi bilgisayarınızda çalıştırmak için:
-
 1. Repoyu klonlayın:
-   ```bash
    git clone [https://github.com/AhmetHakannn/isbul.git](https://github.com/AhmetHakannn/isbul.git)
    cd isbul
-   2. Bağımlılıkları yükleyin:
-   ```bash
+
+2. Bağımlılıkları yükleyin:
    composer install
+
+3. .env dosyasını oluşturun ve uygulama anahtarını üretin:
    cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve
+   php artisan key:generate
+
+4. Veritabanı ayarlarını yaptıktan sonra tabloları ve örnek verileri oluşturun:
+   php artisan migrate --seed
+
+5. Yerel sunucuyu başlatın:
+   php artisan serve
