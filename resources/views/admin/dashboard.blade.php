@@ -44,7 +44,7 @@
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 p-3">
                 <div class="text-muted small">Kayıtlı Kullanıcı</div>
-                <div class="fw-bold fs-3 text-info">{{ $kullaniciSayisi }}</div>
+                <div class="fw-bold fs-3 text-info">{{ \App\Models\User::count() }}</div>
             </div>
         </div>
     </div>
@@ -63,6 +63,7 @@
                         <th>E-posta</th>
                         <th>Telefon</th>
                         <th>Tarih</th>
+                        <th class="text-end">İşlem</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -73,9 +74,15 @@
                             <td>{{ $basvuru->eposta }}</td>
                             <td>{{ $basvuru->telefon }}</td>
                             <td class="text-muted small">{{ $basvuru->created_at->format('d.m.Y H:i') }}</td>
+                            <td class="text-end">
+                                <a href="mailto:{{ $basvuru->eposta }}?subject={{ rawurlencode('İşBul Başvurunuz Hakkında: ' . ($basvuru->ilan->baslik ?? 'İlan')) }}&body={{ rawurlencode('Merhaba ' . $basvuru->ad_soyad . ",\n\n" . ($basvuru->ilan->baslik ?? 'İlgili') . ' pozisyonuna yaptığınız başvurunun güncel durumu: ' . ($basvuru->durum ?? 'Değerlendiriliyor') . ".\n\nİyi çalışmalar dileriz.") }}"
+                                   class="btn btn-sm btn-primary rounded-pill px-3">
+                                    <i class="bi bi-reply-fill me-1"></i> E-posta Gönder
+                                </a>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="text-center text-muted py-4">Henüz başvuru yok.</td></tr>
+                        <tr><td colspan="6" class="text-center text-muted py-4">Henüz başvuru yok.</td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -82,6 +82,9 @@
                                 'Olumsuz' => 'bg-danger-subtle text-danger',
                                 default => 'bg-warning-subtle text-warning-emphasis',
                             };
+                            $gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' . urlencode($basvuru->eposta)
+                                . '&su=' . rawurlencode('İşBul Başvurunuz Hakkında: ' . ($basvuru->ilan->baslik ?? 'İlan'))
+                                . '&body=' . rawurlencode('Merhaba ' . $basvuru->ad_soyad . ",\n\n" . ($basvuru->ilan->baslik ?? 'İlgili') . ' pozisyonuna yaptığınız başvurunun güncel durumu: ' . ($basvuru->durum ?? 'İnceleniyor') . ".\n\nİyi çalışmalar dileriz.");
                         @endphp
                         <tr>
                             <td class="ps-4">
@@ -137,7 +140,7 @@
                                         <div class="bg-light rounded-3 p-3 mb-3 small">
                                             <div class="d-flex justify-content-between mb-2">
                                                 <span class="text-muted"><i class="bi bi-envelope me-1"></i> E-posta</span>
-                                                <a href="mailto:{{ $basvuru->eposta }}" class="fw-medium text-decoration-none">{{ $basvuru->eposta }}</a>
+                                                <a href="{{ $gmailUrl }}" target="_blank" rel="noopener" class="fw-medium text-decoration-none">{{ $basvuru->eposta }}</a>
                                             </div>
                                             <div class="d-flex justify-content-between mb-2">
                                                 <span class="text-muted"><i class="bi bi-telephone me-1"></i> Telefon</span>
@@ -188,7 +191,7 @@
                                         </form>
                                     </div>
                                     <div class="modal-footer border-0 px-4 pb-4 pt-2">
-                                        <a href="mailto:{{ $basvuru->eposta }}" class="btn btn-primary rounded-pill px-4">
+                                        <a href="{{ $gmailUrl }}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4">
                                             <i class="bi bi-reply me-1"></i> E-posta Gönder
                                         </a>
                                         <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Kapat</button>

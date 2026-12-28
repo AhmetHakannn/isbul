@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Route;
 
 // Herkese Açık Rotalar
 Route::get('/', [IlanController::class, 'index'])->name('ilanlar.index');
-Route::get('/ilanlar/{ilan}', [IlanController::class, 'show'])->name('ilanlar.show');
 
 // Giriş / Kayıt Rotaları
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -26,9 +25,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/isveren', [IsverenController::class, 'dashboard'])->name('isveren.dashboard');
     Route::patch('/isveren/basvuru/{basvuru}/durum', [IsverenController::class, 'durumGuncelle'])->name('isveren.basvuru.durum');
 
+    // Sabit rota (/ilanlar/yeni) dinamik rotadan ({ilan}) ÖNCE olmalı
     Route::get('/ilanlar/yeni', [IlanController::class, 'create'])->name('ilanlar.create');
     Route::post('/ilanlar', [IlanController::class, 'store'])->name('ilanlar.store');
     Route::get('/ilanlar/{ilan}/duzenle', [IlanController::class, 'edit'])->name('ilanlar.edit');
     Route::put('/ilanlar/{ilan}', [IlanController::class, 'update'])->name('ilanlar.update');
     Route::delete('/ilanlar/{ilan}', [IlanController::class, 'destroy'])->name('ilanlar.destroy');
 });
+
+// İlan Detay (Dinamik rota her zaman EN ALTTA olmalı)
+Route::get('/ilanlar/{ilan}', [IlanController::class, 'show'])->name('ilanlar.show');
