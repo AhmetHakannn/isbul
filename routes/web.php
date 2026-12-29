@@ -21,7 +21,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/ilanlar/{ilan}/basvur', [IlanController::class, 'basvur'])->name('ilanlar.basvur');
     Route::get('/basvurularim', [IlanController::class, 'basvurularim'])->name('ilanlar.basvurularim');
 
+    Route::middleware('admin')->group(function () {
     Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+});
     Route::get('/isveren', [IsverenController::class, 'dashboard'])->name('isveren.dashboard');
     Route::patch('/isveren/basvuru/{basvuru}/durum', [IsverenController::class, 'durumGuncelle'])->name('isveren.basvuru.durum');
 
